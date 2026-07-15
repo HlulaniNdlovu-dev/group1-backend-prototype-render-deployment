@@ -1,15 +1,26 @@
+
 const express = require('express');
 const cors = require('cors');
 
+// import routes
+const authRoutes = require('./routes/auth.route');
+const usersRoutes = require('./routes/users.route');
+
+// initialize app
 const app = express();
-const PORT = 5000;
-
 app.use(cors());
+app.use(express.json());
 
-app.get('/api/hello', (req, res) => {
+// declare routes
+app.use('/api/auth', authRoutes)
+app.use('/api/users', usersRoutes)
+
+// hello world message at root
+app.get('/', (req, res) => {
     res.json({message: 'Hello World from the backend'});
 });
 
-app.listen(PORT, '0.0.0.0',() => {
-    console.log(`Server running on http://localhost:${PORT}`);
+// open server to listen on port 5000
+app.listen(5000, () => {
+    console.log(`Server running on port 5000`);
 });
