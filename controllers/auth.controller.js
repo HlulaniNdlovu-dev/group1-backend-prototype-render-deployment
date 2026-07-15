@@ -1,5 +1,5 @@
 const bcrypt = require('bcrypt');
-const db = require('../db');
+const db = require('../db/db.js');
 
 // POST /api/auth/login
 async function login(req, res) {
