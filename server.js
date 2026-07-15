@@ -6,7 +6,7 @@ const PORT = 5000;
 
 app.use(cors());
 
-app.get('/api/hello', (req, res) => {
+app.get('/', (req, res) => {
     res.json({message: 'Hello World from the backend'});
 });
 
