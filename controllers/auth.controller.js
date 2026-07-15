@@ -76,7 +76,7 @@ async function register(req, res) {
       'SELECT * FROM user WHERE user.id = ?',
       [linkedCard.user_id]
     );
-    if (linkedCard.user_id !== user.id) {
+    if (!user || user.gov_id !== gov_id) {
       return res.json({
         success: false,
         reason: "The ID entered doesn't match the linked card number.",
@@ -88,10 +88,10 @@ async function register(req, res) {
 
     // 4. Insert the new user
     await db.query(
-      `INSERT INTO user
-        (gov_id, bus_card_number, first_name, last_name, physical_address, phone_number, email, password)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      [gov_id, card_number, first_name, last_name, physical_address, phone_number, email, hashedPassword]
+      `UPDATE user
+         SET physical_address = ?, phone_number = ?, email = ?, password = ?
+       WHERE id = ?`,
+      [physical_address, phone_number, email, hashedPassword, user.id]
     );
 
     return res.json({ success: true });
