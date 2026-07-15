@@ -1,4 +1,4 @@
-const db = require('../db');
+const db = require('../db/db.js');
 
 // GET /api/users/:gov_id/home
 async function getHome(req, res) {
