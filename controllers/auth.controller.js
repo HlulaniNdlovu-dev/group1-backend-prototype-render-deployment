@@ -14,7 +14,7 @@ async function login(req, res) {
 
     if (rows.length === 0) {
       return res.json({
-        valid: false,
+        success: false,
         reason: 'ID or Bus Card number not found.',
       });
     }
@@ -26,20 +26,20 @@ async function login(req, res) {
 
     if (!passwordMatches) {
       return res.json({
-        valid: false,
+        success: false,
         reason: 'Password is incorrect.',
       });
     }
 
     // 3. Success — send back the gov_id so the frontend can use it on future requests
     return res.json({
-      valid: true,
+      success: true,
       gov_id: user.gov_id,
     });
 
   } catch (err) {
     console.error(err);
-    return res.status(500).json({ valid: false, reason: 'Server error.' });
+    return res.status(500).json({ success: false, reason: 'Server error.' });
   }
 }
 
