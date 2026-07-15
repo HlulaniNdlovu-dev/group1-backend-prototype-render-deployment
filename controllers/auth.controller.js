@@ -48,8 +48,6 @@ async function register(req, res) {
   const {
     gov_id,
     card_number,
-    first_name,
-    last_name,
     physical_address,
     phone_number,
     email,
