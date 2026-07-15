@@ -1,8 +1,8 @@
 const express = require('express');
 const cors = require('cors');
 
-const authRoutes = require('./routes/auth.routes.js');
-const usersRoutes = require('./routes/users.routes.js');
+import authRoutes from './routes/auth.routes.js';
+import usersRoutes from './routes/users.routes.js';
 
 const app = express();
 
