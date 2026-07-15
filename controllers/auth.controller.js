@@ -3,13 +3,13 @@ const db = require('../db/db.js');
 
 // POST /api/auth/login
 async function login(req, res) {
-  const { gov_id, password } = req.body;
+  const { id, password } = req.body;
 
   try {
     // 1. Look up the user by government ID
     const [rows] = await db.query(
-      'SELECT * FROM users WHERE gov_id = ?',
-      [gov_id]
+      'SELECT * FROM users WHERE gov_id = ? OR bus_card_number = ?',
+      [id, id]
     );
 
     if (rows.length === 0) {
@@ -50,9 +50,7 @@ async function register(req, res) {
     card_number,
     first_name,
     last_name,
-    street_address,
-    city,
-    postal_code,
+    physical_address,
     phone_number,
     email,
     password,
@@ -61,7 +59,7 @@ async function register(req, res) {
   try {
     // 1. Check that this card number exists in Tshwane Bus Service's records
     const [cardRows] = await db.query(
-      'SELECT * FROM bus_cards WHERE card_number = ?',
+      'SELECT * FROM bus_card WHERE card_number = ?',
       [card_number]
     );
 
@@ -74,7 +72,11 @@ async function register(req, res) {
 
     // 2. Check the gov_id matches the one linked to that card
     const linkedCard = cardRows[0];
-    if (linkedCard.gov_id !== gov_id) {
+    const [[user]] = await db.query(
+      'SELECT * FROM user WHERE user.id = ?',
+      [linkedCard.user_id]
+    );
+    if (linkedCard.user_id !== gov_id) {
       return res.json({
         success: false,
         reason: "The ID entered doesn't match the linked card number.",
@@ -88,8 +90,8 @@ async function register(req, res) {
     await db.query(
       `INSERT INTO users 
         (gov_id, card_number, first_name, last_name, street_address, city, postal_code, phone_number, email, password) 
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-      [gov_id, card_number, first_name, last_name, street_address, city, postal_code, phone_number, email, hashedPassword]
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      [gov_id, card_number, first_name, last_name, physical_address, phone_number, email, hashedPassword]
     );
 
     return res.json({ success: true });
