@@ -1,0 +1,8 @@
+const express = require('express');
+const router = express.Router();
+
+router.get('/', (req, res) => {
+  res.json({ message: 'The route you have accessed: /api/auth'});
+});
+
+module.exports = router;
