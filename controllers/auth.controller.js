@@ -8,7 +8,7 @@ async function login(req, res) {
   try {
     // 1. Look up the user by government ID
     const [rows] = await db.query(
-      'SELECT * FROM users WHERE gov_id = ? OR bus_card_number = ?',
+      'SELECT * FROM user WHERE gov_id = ? OR bus_card_number = ?',
       [id, id]
     );
 
@@ -76,7 +76,7 @@ async function register(req, res) {
       'SELECT * FROM user WHERE user.id = ?',
       [linkedCard.user_id]
     );
-    if (linkedCard.user_id !== gov_id) {
+    if (linkedCard.user_id !== user.id) {
       return res.json({
         success: false,
         reason: "The ID entered doesn't match the linked card number.",
@@ -88,8 +88,8 @@ async function register(req, res) {
 
     // 4. Insert the new user
     await db.query(
-      `INSERT INTO users 
-        (gov_id, card_number, first_name, last_name, street_address, city, postal_code, phone_number, email, password) 
+      `INSERT INTO user
+        (gov_id, bus_card_number, first_name, last_name, physical_address, phone_number, email, password)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
       [gov_id, card_number, first_name, last_name, physical_address, phone_number, email, hashedPassword]
     );
