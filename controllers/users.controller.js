@@ -6,7 +6,7 @@ async function getHome(req, res) {
 
   try {
     const [rows] = await db.query(
-      'SELECT first_name, last_name, gov_id, balance FROM users WHERE gov_id = ?',
+      'SELECT u.first_name, u.last_name, u.gov_id, bc.balance FROM users u, bus_card bc WHERE bc.user_id = u.id AND u.gov_id = ?',
       [gov_id]
     );
 
