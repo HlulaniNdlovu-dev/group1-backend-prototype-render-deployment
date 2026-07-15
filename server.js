@@ -1,4 +1,3 @@
-
 const express = require('express');
 const cors = require('cors');
 
@@ -21,6 +20,6 @@ app.get('/', (req, res) => {
 });
 
 // open server to listen on port 5000
-app.listen(5000, () => {
+app.listen(5000, '0.0.0.0', () => {
     console.log(`Server running on port 5000`);
 });
