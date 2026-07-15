@@ -1,13 +1,13 @@
 const express = require('express');
 const cors = require('cors');
 
-import authRoutes from './routes/auth.routes.js';
-import usersRoutes from './routes/users.routes.js';
+const authRoutes = require('./routes/auth.routes');
+const usersRoutes = require('./routes/users.routes');
 
 const app = express();
 
 app.use(cors());
-app.use(express.json());
+app.use(express.json()); // lets Express read JSON from req.body
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', usersRoutes);
