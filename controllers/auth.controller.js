@@ -34,6 +34,7 @@ async function login(req, res) {
     return res.json({
       success: true,
       gov_id: user.gov_id,
+      email: user.email,
     });
 
   } catch (err) {
