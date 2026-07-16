@@ -6,10 +6,10 @@ const pool = mysql.createPool({
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || 'oaFExlipBexBLdhFiPGCUtVDwChWhyvj',
   database: process.env.DB_NAME || 'team1_db',
-  waitForConnections: true,
-  connectionLimit: 10,
+  //waitForConnections: true,
+  //connectionLimit: 10,
   timezone: '+02:00',
-  dateStrings: true
+  //dateStrings: true
 });
 
 module.exports = pool.promise();
