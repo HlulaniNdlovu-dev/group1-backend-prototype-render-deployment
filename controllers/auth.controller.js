@@ -42,6 +42,27 @@ async function login(req, res) {
   }
 }
 
+// PUT /api/auth/:gov_id/password
+async function password (req, res) {
+    const { gov_id } = req.params;
+    const { password } = req.body;
+
+    try {
+        const [userCheck] = await db.query('SELECT * FROM user WHERE gov_id = ?', [gov_id]);
+        if (userCheck.length === 0) {
+            return res.status(404).json({ success: false, message: 'Target user not found.' });
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 10);
+        await db.query('UPDATE user SET password = ? WHERE gov_id = ?', [hashedPassword, gov_id]);
+
+        return res.status(200).json({ success: true, message: 'Password updated successfully.' });
+    } catch (error) {
+        console.error('Error updating password:', error);
+        return res.status(500).json({ success: false, message: 'There was an issue updating the password.' });
+    }
+}
+
 // POST /api/auth/register
 async function register(req, res) {
   const {
@@ -99,4 +120,4 @@ async function register(req, res) {
   }
 }
 
-export { login, register };
+export { login, register, password };
