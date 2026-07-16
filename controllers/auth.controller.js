@@ -1,5 +1,5 @@
-const bcrypt = require('bcrypt');
-const db = require('../db/db.js');
+import bcrypt from 'bcrypt';
+import db from '../db/db.js';
 
 // POST /api/auth/login
 async function login(req, res) {
@@ -11,7 +11,6 @@ async function login(req, res) {
       'SELECT * FROM user WHERE gov_id = ? OR bus_card_number = ?',
       [id, id]
     );
-
     if (rows.length === 0) {
       return res.json({
         success: false,
@@ -100,4 +99,4 @@ async function register(req, res) {
   }
 }
 
-module.exports = { login, register };
+export { login, register };

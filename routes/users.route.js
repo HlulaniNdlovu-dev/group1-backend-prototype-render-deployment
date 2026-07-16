@@ -1,7 +1,7 @@
-const express = require('express');
+import express from 'express';
 const router = express.Router();
-const usersController = require('../controllers/users.controller');
+import usersController from '../controllers/users.controller.js';
 
 router.get('/:gov_id/home', usersController.getHome);
 
-module.exports = router;
+export default router;

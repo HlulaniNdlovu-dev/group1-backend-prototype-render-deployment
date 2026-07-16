@@ -1,4 +1,4 @@
-const db = require('../db/db.js');
+import db from '../db/db.js';
 
 // GET /api/users/:gov_id/home
 async function getHome(req, res) {
@@ -29,4 +29,4 @@ async function getHome(req, res) {
   }
 }
 
-module.exports = { getHome };
+export default { getHome };
